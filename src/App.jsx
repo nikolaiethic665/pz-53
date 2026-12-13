@@ -3,35 +3,40 @@ export default function App() {
   const [name, setName] = useState("");
   const [darkMode, setDarkMode] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
-  // TODO 1: вычислите displayName, если строка пустая — Гость
-  const displayName = "Гость";
+  const [notifications, setNotifications] = useState(false);
+  const displayName = name.trim() || "Гость";
   return (
     <main className="shell">
       <p className="eyebrow"></p>
       <h1>Настройки профиля</h1>
-      {/* TODO 2: меняйте класс dark по darkMode */}
-      <section className="panel profile">
+      <section className={darkMode ? "panel profile dark" : "panel profile"}>
         <h2>Здравствуйте, {displayName}!</h2>
         <div className="field">
           <label htmlFor="name">Ваше имя</label>
-          {/* TODO 3: реализуйте управляемое поле */}
           <input
             id="name"
             value={name}
-            onChange={() => {}}
+            onChange={(event) => setName(event.target.value)}
             placeholder="Например, Татьяна"
           />
         </div>
         <div className="toolbar">
-          {/* TODO 4: реализуйте переключение темы */}
-          <button onClick={() => {}}>Сменить тему</button>
-          {/* TODO 5: реализуйте переключение подробностей и подписи кнопки */}
-          <button className="secondary" onClick={() => {}}>
-            Подробнее
+          <button onClick={() => setDarkMode((current) => !current)} aria-pressed={darkMode}>Сменить тему</button>
+          <button className="secondary" onClick={() => setShowDetails((current) => !current)} aria-expanded={showDetails}>
+            {showDetails ? "Скрыть" : "Подробнее"}
           </button>
         </div>
-        {/* TODO 6: условно покажите блок с информацией */}
-        <p className="muted">Тема: светлая</p>
+        {showDetails && <p>Профиль используется для настройки приветствия и оформления.</p>}
+        <p className="muted">Тема: {darkMode ? "тёмная" : "светлая"}</p>
+        <label>
+          <input
+            type="checkbox"
+            checked={notifications}
+            onChange={(event) => setNotifications(event.target.checked)}
+          />
+          {" "}Получать уведомления
+        </label>
+        <p>{notifications ? "Включены" : "Выключены"}</p>
       </section>
     </main>
   );
